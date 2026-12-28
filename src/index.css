@@ -14,6 +14,11 @@
   scrollbar-gutter: stable;
 }
 
+/* 게임은 화면을 꽉 채우므로 스크롤바 자리를 비우지 않는다. */
+html:has(.game:not([hidden])) {
+  scrollbar-gutter: auto;
+}
+
 html:has(dialog[open]) {
   overflow: hidden;
 }

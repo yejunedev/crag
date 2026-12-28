@@ -11,7 +11,6 @@ const NOUNS = [
 
 const pick = (list) => list[Math.floor(Math.random() * list.length)]
 
-export const createNickname = () => `${pick(ADJECTIVES)} ${pick(NOUNS)}`
-
-// '수줍은 수달' → '수달'
-export const shortNickname = (nickname) => nickname?.trim().split(/\s+/).at(-1) || '익명'
+// 랭킹에서 다른 사람과 겹치지 않도록 숫자를 붙인다. 형식은 game_setup.sql의 검사와 맞아야 한다.
+export const createNickname = () =>
+  `${pick(ADJECTIVES)} ${pick(NOUNS)} ${100 + Math.floor(Math.random() * 900)}`

@@ -10,5 +10,5 @@ if (!url || !anonKey) {
 // 환경 변수가 없어도 소개·개인정보처리방침 같은 정적 화면은 열리도록 null로 둔다.
 export const supabase =
   url && anonKey
-    ? createClient(url, anonKey, { auth: { persistSession: false, autoRefreshToken: false } })
+    ? createClient(url, anonKey)
     : null
