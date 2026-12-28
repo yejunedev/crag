@@ -271,6 +271,17 @@
   margin-bottom: auto;
 }
 
+/* 금방 앱으로 바뀔 글이 번쩍이지 않도록 로딩이 길어질 때만 보인다 */
+.static-note {
+  animation: appear 0.3s 2s both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
 /* 모달: 모바일에서는 아래에서 올라오는 시트 */
 .dialog {
   width: 100%;

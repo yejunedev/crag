@@ -6,23 +6,24 @@ import { NOT_FOUND, PAGES } from './lib/pages'
 
 // 자바스크립트가 실행되기 전이나 검색 로봇에게 보일 내용. 앱이 시작되면 같은 자리를 앱이 대신한다.
 export default function StaticPage({ path }) {
-  if (path === '/') {
+  // 로그인하지 않으면 계정 주소에서도 첫 화면이 나온다.
+  if (path === '/' || path === '/account') {
     return (
       <TitleFrame className="title title-static">
-        <p>{PAGES['/'].description}</p>
+        <p className="static-note">{PAGES[path].description}</p>
       </TitleFrame>
     )
   }
   return (
     <PageShell path={path}>
       {path === NOT_FOUND && <NotFound />}
-      {(path === '/ranking' || path === '/account') && (
-        <article className="info">
-          <h1>{path === '/ranking' ? '랭킹' : '로그인'}</h1>
-          <p>{PAGES[path].description}</p>
-        </article>
+      {path === '/ranking' && (
+        <div className="ranking">
+          <h1>랭킹</h1>
+          <p className="static-note">{PAGES[path].description}</p>
+        </div>
       )}
-      {!['/ranking', '/account', NOT_FOUND].includes(path) && <Info path={path} />}
+      {!['/ranking', NOT_FOUND].includes(path) && <Info path={path} />}
     </PageShell>
   )
 }

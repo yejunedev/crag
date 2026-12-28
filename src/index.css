@@ -15,7 +15,7 @@
 }
 
 /* 게임은 화면을 꽉 채우므로 스크롤바 자리를 비우지 않는다. */
-html:has(.game:not([hidden])) {
+html:has(.game:not([hidden]), .title) {
   scrollbar-gutter: auto;
 }
 
