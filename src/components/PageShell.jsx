@@ -1,3 +1,4 @@
+import FootLinks from './FootLinks'
 import Link from './Link'
 
 // 게임 밖 페이지의 머리글과 바닥글
@@ -23,12 +24,7 @@ export default function PageShell({ path, user, navigate, children }) {
       </header>
       <main>{children}</main>
       {(path === '/ranking' || path === '/account') && (
-        <footer className="page-foot">
-          <Link to="/about" navigate={navigate}>소개</Link>
-          <Link to="/faq" navigate={navigate}>이용 가이드</Link>
-          <Link to="/guide" navigate={navigate}>공략</Link>
-          <Link to="/privacy" navigate={navigate}>개인정보처리방침</Link>
-        </footer>
+        <FootLinks navigate={navigate} />
       )}
     </div>
   )

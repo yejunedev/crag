@@ -127,6 +127,16 @@
   font-weight: 500;
 }
 
+/* 오르기 전에만 보이는 안내 링크 */
+.game .page-foot {
+  position: absolute;
+  inset: auto 0 env(safe-area-inset-bottom);
+  width: fit-content;
+  margin: 0 auto;
+  color: rgb(255 255 255 / 0.8);
+  font-size: 12px;
+}
+
 /* 첫 화면: 살아 있는 게임 화면 위에 겹친다 */
 .title {
   position: fixed;
@@ -627,7 +637,7 @@ a.text-button {
 .page-foot {
   display: flex;
   justify-content: center;
-  gap: 18px;
+  gap: 16px;
   color: var(--muted);
   font-size: 13px;
 }
@@ -638,10 +648,13 @@ a.text-button {
 
 .info-nav {
   display: flex;
-  gap: 20px;
+  gap: 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
   padding: 0 var(--gutter);
   border-bottom: 1px solid var(--line);
-  font-size: 15px;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -665,6 +678,21 @@ a.text-button {
 
 .not-found-link {
   padding-inline: 0;
+}
+
+.info ul {
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.info li {
+  margin: 6px 0;
+}
+
+.info li a,
+.info p a[href^='mailto:'] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .info h1 {

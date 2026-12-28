@@ -6,6 +6,7 @@ import { fetchFallSpots, recordFall, syncRecords } from '../lib/records'
 import { usePlayer } from '../lib/player'
 import { loadMuted, loadRecord, saveMuted, saveRecord } from '../lib/storage'
 import Dialog from './Dialog'
+import FootLinks from './FootLinks'
 import { SoundIcon, TrophyIcon, UserIcon } from './Icons'
 import Link from './Link'
 
@@ -185,6 +186,8 @@ export default function Game({ hidden, intro, navigate, restartRef }) {
           <span>앞쪽 바닥에 척 붙이고 뒤로 당기면 나아가요</span>
         </p>
       )}
+      {/* 오르기 시작하면 사라져서 조작을 가리지 않는다. */}
+      {!intro && !started && <FootLinks navigate={navigate} />}
 
       {clear && (
         <Dialog title="최종 단계 클리어" onClose={restart}>

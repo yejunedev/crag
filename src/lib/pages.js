@@ -16,16 +16,20 @@ export const PAGES = {
     description: '아이디로 로그인하면 랭킹 이름을 정하고 다른 기기에서도 최고 기록을 이어 갈 수 있어요.',
   },
   '/about': {
-    title: '게임 소개 - CRAG',
+    title: '게임 소개와 FAQ - CRAG',
     description: 'CRAG는 슬라임이 뚫어뻥을 바위에 붙이고 당기며 100m 산을 오르는 무료 웹 게임이에요.',
   },
   '/faq': {
-    title: '이용 가이드 - CRAG',
+    title: '자주 묻는 질문 - CRAG',
     description: '조작 방법, 장치 사용법, 랭킹과 계정까지 CRAG를 하면서 자주 묻는 질문을 모았어요.',
   },
   '/guide': {
-    title: '단계별 공략 - CRAG',
-    description: '새벽 산책길부터 별의 제단까지, CRAG 여섯 단계에 나오는 장치와 넘는 요령을 정리했어요.',
+    title: '조작 가이드와 등반 공략 - CRAG',
+    description: 'PC와 모바일 조작법, 초보자 팁, 높이별 환경과 여섯 단계를 넘는 요령을 정리했어요.',
+  },
+  '/changelog': {
+    title: '업데이트 노트 - CRAG',
+    description: 'CRAG v1.0에 담긴 물리 엔진, 코스, 랭킹, 효과음 등 업데이트 내역을 볼 수 있어요.',
   },
   '/privacy': {
     title: '개인정보처리방침 - CRAG',
