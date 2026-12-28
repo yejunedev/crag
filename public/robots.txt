@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# 배포 도메인이 정해지면 example.com을 바꾸세요. (sitemap.xml도 함께)
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://crag-1lm.pages.dev/sitemap.xml

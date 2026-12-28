@@ -2,25 +2,18 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Account from './components/Account'
 import Game from './components/Game'
 import Info from './components/Info'
-import Link from './components/Link'
+import NotFound from './components/NotFound'
+import PageShell from './components/PageShell'
 import Ranking from './components/Ranking'
 import Title from './components/Title'
 import Toast from './components/Toast'
+import { NOT_FOUND, PAGES } from './lib/pages'
 import { usePlayer } from './lib/player'
 import './App.css'
 
-const TITLES = {
-  '/': 'CRAG - 뚫어뻥으로 오르는 슬라임 등반 게임',
-  '/ranking': '랭킹 - CRAG',
-  '/account': '내 계정 - CRAG',
-  '/about': '게임 소개 - CRAG',
-  '/faq': '이용 가이드 - CRAG',
-  '/privacy': '개인정보처리방침 - CRAG',
-}
-
 const currentPath = () => {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
-  return path in TITLES ? path : '/'
+  return Object.hasOwn(PAGES, path) ? path : NOT_FOUND
 }
 
 export default function App() {
@@ -48,7 +41,8 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    document.title = TITLES[path]
+    document.title = PAGES[path].title
+    document.querySelector('meta[name="description"]').content = PAGES[path].description
   }, [path])
 
   return (
@@ -59,44 +53,20 @@ export default function App() {
         <Title key={path} initialMode={path === '/' ? 'menu' : 'login'} navigate={navigate} notify={notify} />
       )}
       {!isGame && !isTitle && (
-        <div className="page">
-          <header className="page-top">
-            <Link to="/" navigate={navigate} className="logo">
-              CRAG
-            </Link>
-            <nav aria-label="메뉴">
-              <Link to="/ranking" navigate={navigate} aria-current={path === '/ranking' ? 'page' : undefined}>
-                랭킹
-              </Link>
-              <Link to="/account" navigate={navigate} aria-current={path === '/account' ? 'page' : undefined}>
-                {user ? '내 계정' : '로그인'}
-              </Link>
-              <Link to="/" navigate={navigate}>
-                게임으로
-              </Link>
-            </nav>
-          </header>
-          <main>
-            {path === '/ranking' && (
-              <Ranking
-                navigate={navigate}
-                onRestart={() => {
-                  restartRef.current()
-                  navigate('/')
-                }}
-              />
-            )}
-            {path === '/account' && <Account user={user} notify={notify} />}
-            {path !== '/ranking' && path !== '/account' && <Info path={path} navigate={navigate} />}
-          </main>
-          {(path === '/ranking' || path === '/account') && (
-            <footer className="page-foot">
-              <Link to="/about" navigate={navigate}>소개</Link>
-              <Link to="/faq" navigate={navigate}>이용 가이드</Link>
-              <Link to="/privacy" navigate={navigate}>개인정보처리방침</Link>
-            </footer>
+        <PageShell path={path} user={user} navigate={navigate}>
+          {path === '/ranking' && (
+            <Ranking
+              navigate={navigate}
+              onRestart={() => {
+                restartRef.current()
+                navigate('/')
+              }}
+            />
           )}
-        </div>
+          {path === '/account' && <Account user={user} notify={notify} />}
+          {path === NOT_FOUND && <NotFound navigate={navigate} />}
+          {!['/ranking', '/account', NOT_FOUND].includes(path) && <Info path={path} navigate={navigate} />}
+        </PageShell>
       )}
       {toast && <Toast key={toast.key} message={toast.message} onDone={clearToast} />}
     </>

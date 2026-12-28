@@ -4,6 +4,7 @@ import { usePlayer } from '../lib/player'
 import { useSubmit } from '../lib/useSubmit'
 import { ErrorText, Field, NicknameForm } from './Form'
 import Link from './Link'
+import TitleFrame from './TitleFrame'
 
 const LOGIN_ID_HINT = '영문 소문자, 숫자 4~10자.'
 
@@ -68,68 +69,48 @@ export default function Title({ initialMode, navigate, notify }) {
   const [mode, setMode] = useState(initialMode)
 
   return (
-    <div className="title">
-      <header className="title-logo">
-        <h1 aria-label="CRAG">
-          {[...'CRAG'].map((letter) => (
-            <span key={letter} aria-hidden="true">
-              {letter}
-            </span>
-          ))}
-        </h1>
-        <p>뚫어뻥 하나로 별까지</p>
-      </header>
-
-      <main>
-        {!ready && <p role="status">불러오는 중…</p>}
-        {ready && user && (
-          <div className="title-panel">
-            <h2>이름을 정해 주세요</h2>
-            <NicknameForm current={null} notify={notify} />
-          </div>
-        )}
-        {ready && !user && mode === 'menu' && (
-          <div className="title-menu">
-            <button
-              type="button"
-              className="title-button is-main"
-              onClick={() => {
-                playAsGuest()
-                navigate('/')
-              }}
-            >
-              게스트로 시작
+    <TitleFrame navigate={navigate}>
+      {!ready && <p role="status">불러오는 중…</p>}
+      {ready && user && (
+        <div className="title-panel">
+          <h2>이름을 정해 주세요</h2>
+          <NicknameForm current={null} notify={notify} />
+        </div>
+      )}
+      {ready && !user && mode === 'menu' && (
+        <div className="title-menu">
+          <button
+            type="button"
+            className="title-button is-main"
+            onClick={() => {
+              playAsGuest()
+              navigate('/')
+            }}
+          >
+            게스트로 시작
+          </button>
+          <button type="button" className="title-button" onClick={() => setMode('login')}>
+            로그인
+          </button>
+          <button type="button" className="text-button" onClick={() => setMode('join')}>
+            처음이에요. 가입할래요
+          </button>
+        </div>
+      )}
+      {ready && !user && mode !== 'menu' && (
+        <div className="title-panel">
+          <h2>{mode === 'join' ? '회원가입' : '로그인'}</h2>
+          <EntryForm key={mode} joining={mode === 'join'} navigate={navigate} notify={notify} />
+          <div className="title-switch">
+            <button type="button" className="text-button" onClick={() => setMode('menu')}>
+              뒤로
             </button>
-            <button type="button" className="title-button" onClick={() => setMode('login')}>
-              로그인
-            </button>
-            <button type="button" className="text-button" onClick={() => setMode('join')}>
-              처음이에요. 가입할래요
+            <button type="button" className="text-button" onClick={() => setMode(mode === 'join' ? 'login' : 'join')}>
+              {mode === 'join' ? '이미 계정이 있어요' : '가입할래요'}
             </button>
           </div>
-        )}
-        {ready && !user && mode !== 'menu' && (
-          <div className="title-panel">
-            <h2>{mode === 'join' ? '회원가입' : '로그인'}</h2>
-            <EntryForm key={mode} joining={mode === 'join'} navigate={navigate} notify={notify} />
-            <div className="title-switch">
-              <button type="button" className="text-button" onClick={() => setMode('menu')}>
-                뒤로
-              </button>
-              <button type="button" className="text-button" onClick={() => setMode(mode === 'join' ? 'login' : 'join')}>
-                {mode === 'join' ? '이미 계정이 있어요' : '가입할래요'}
-              </button>
-            </div>
-          </div>
-        )}
-      </main>
-
-      <footer className="page-foot">
-        <Link to="/ranking" navigate={navigate}>랭킹</Link>
-        <Link to="/about" navigate={navigate}>소개</Link>
-        <Link to="/faq" navigate={navigate}>이용 가이드</Link>
-        <Link to="/privacy" navigate={navigate}>개인정보처리방침</Link>
-      </footer>
-    </div>
+        </div>
+      )}
+    </TitleFrame>
   )
 }
