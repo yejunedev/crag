@@ -109,6 +109,21 @@
   }
 }
 
+/* 시작 안내: 움직일 때까지 기다렸다가 5초 더 보이고 사라진다 */
+.waiting {
+  animation: appear 0.4s both;
+}
+
+.leaving {
+  animation: leave 0.5s 5s both;
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+
 .hint {
   position: absolute;
   inset: auto 0 calc(9% + env(safe-area-inset-bottom));
@@ -127,7 +142,7 @@
   font-weight: 500;
 }
 
-/* 오르기 전에만 보이는 안내 링크 */
+/* 게임 중에도 늘 보이는 안내 링크 */
 .game .page-foot {
   position: absolute;
   inset: auto 0 env(safe-area-inset-bottom);

@@ -12,6 +12,9 @@ import Link from './Link'
 
 const TOUCH = window.matchMedia('(pointer: coarse)').matches
 
+// 움직이기 시작한 뒤 안내가 사라지기까지. App.css의 .leaving과 맞춘다.
+const GUIDE_MS = 5500
+
 export default function Game({ hidden, intro, navigate, restartRef }) {
   const canvasRef = useRef(null)
   const heightRef = useRef(null)
@@ -21,7 +24,9 @@ export default function Game({ hidden, intro, navigate, restartRef }) {
   const bestRef = useRef(null)
   const [muted, setMuted] = useState(loadMuted)
   const [started, setStarted] = useState(false)
-  const [stage, setStage] = useState(0)
+  const [guideDone, setGuideDone] = useState(false)
+  // null이면 아직 첫 단계를 벗어난 적이 없다.
+  const [stage, setStage] = useState(null)
   const [spots, setSpots] = useState([])
   // null | { time, status: 'saving' | 'saved' | 'failed' }
   const [clear, setClear] = useState(null)
@@ -104,6 +109,12 @@ export default function Game({ hidden, intro, navigate, restartRef }) {
   }, [])
 
   useEffect(() => {
+    if (!started) return
+    const timer = setTimeout(() => setGuideDone(true), GUIDE_MS)
+    return () => clearTimeout(timer)
+  }, [started])
+
+  useEffect(() => {
     engineRef.current.setSpots(spots)
   }, [spots])
 
@@ -122,7 +133,8 @@ export default function Game({ hidden, intro, navigate, restartRef }) {
     engineRef.current.restart()
     setClear(null)
     setStarted(false)
-    setStage(0)
+    setGuideDone(false)
+    setStage(null)
   }
 
   useEffect(() => {
@@ -134,6 +146,9 @@ export default function Game({ hidden, intro, navigate, restartRef }) {
     restart()
     navigate(to)
   }
+
+  const { name, tip, final } = TERRAIN.stages[stage ?? 0]
+  const guide = started ? 'leaving' : 'waiting'
 
   return (
     <div className="game" hidden={hidden}>
@@ -173,21 +188,22 @@ export default function Game({ hidden, intro, navigate, restartRef }) {
           <UserIcon />
         </button>
       </div>
-      {!intro && (
-        <p className="stage" key={stage} role="status">
-          {TERRAIN.stages[stage].final ? '최종 단계' : `${stage + 1}단계`}
-          <strong>{TERRAIN.stages[stage].name}</strong>
-          {TERRAIN.stages[stage].tip}
+      {!intro && (stage !== null || !guideDone) && (
+        <p className={stage === null ? `stage ${guide}` : 'stage'} key={stage} role="status">
+          {final ? '최종 단계' : `${(stage ?? 0) + 1}단계`}
+          <strong>{name}</strong>
+          {tip}
         </p>
       )}
-      {!intro && !started && (
-        <p className="hint">
-          {TOUCH ? '화면을 문지르는 대로 뚫어뻥이 움직여요' : '마우스를 따라 뚫어뻥이 움직여요'}
-          <span>앞쪽 바닥에 척 붙이고 뒤로 당기면 나아가요</span>
-        </p>
+      {!intro && !guideDone && (
+        <div className={guide}>
+          <p className="hint">
+            {TOUCH ? '화면을 문지르는 대로 뚫어뻥이 움직여요' : '마우스를 따라 뚫어뻥이 움직여요'}
+            <span>앞쪽 바닥에 척 붙이고 뒤로 당기면 나아가요</span>
+          </p>
+        </div>
       )}
-      {/* 오르기 시작하면 사라져서 조작을 가리지 않는다. */}
-      {!intro && !started && <FootLinks navigate={navigate} />}
+      {!intro && <FootLinks navigate={navigate} />}
 
       {clear && (
         <Dialog title="최종 단계 클리어" onClose={restart}>
