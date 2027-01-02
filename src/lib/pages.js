@@ -3,9 +3,9 @@ export const NOT_FOUND = '/404'
 
 export const PAGES = {
   '/': {
-    title: 'CRAG - 뚫어뻥으로 오르는 슬라임 등반 게임',
+    title: 'CRAG - 항아리 스타일 2D 물리 등반 웹게임',
     description:
-      '슬라임이 되어 뚫어뻥 하나로 100m 산을 올라 별에 닿아 보세요. 설치와 회원가입 없이 휴대폰과 컴퓨터에서 바로 하는 물리 등반 게임.',
+      '뚫어뻥 하나로 100m 산을 오르는 체크포인트 없는 무료 웹게임 CRAG. 설치 없이 바로 하는 간단한 게임이고, 익숙해지면 몇 분 만에 빨리 끝나는 게임이에요.',
   },
   '/ranking': {
     title: '랭킹 - CRAG',
@@ -16,16 +16,16 @@ export const PAGES = {
     description: '아이디로 로그인하면 랭킹 이름을 정하고 다른 기기에서도 최고 기록을 이어 갈 수 있어요.',
   },
   '/about': {
-    title: '게임 소개와 FAQ - CRAG',
-    description: 'CRAG는 슬라임이 뚫어뻥을 바위에 붙이고 당기며 100m 산을 오르는 무료 웹 게임이에요.',
+    title: '게임 소개와 FAQ - 항아리 스타일 등반 웹게임 CRAG',
+    description: 'CRAG는 슬라임이 뚫어뻥을 붙이고 당기며 100m 산을 오르는 항아리 스타일 2D 물리 등반 웹게임이에요. 자주 묻는 질문도 모았어요.',
   },
   '/faq': {
     title: '자주 묻는 질문 - CRAG',
     description: '조작 방법, 장치 사용법, 랭킹과 계정까지 CRAG를 하면서 자주 묻는 질문을 모았어요.',
   },
   '/guide': {
-    title: '조작 가이드와 등반 공략 - CRAG',
-    description: 'PC와 모바일 조작법, 초보자 팁, 높이별 환경과 여섯 단계를 넘는 요령을 정리했어요.',
+    title: '조작 가이드와 등반 공략 - 2D 물리 등반 웹게임 CRAG',
+    description: '체크포인트 없는 무료 웹게임 CRAG의 PC와 모바일 조작법, 초보자 팁, 여섯 단계를 넘는 요령을 정리했어요.',
   },
   '/changelog': {
     title: '업데이트 노트 - CRAG',

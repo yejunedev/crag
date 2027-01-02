@@ -705,7 +705,7 @@ a.text-button {
 }
 
 .info li a,
-.info p a[href^='mailto:'] {
+.info p a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }

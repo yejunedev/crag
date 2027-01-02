@@ -5,6 +5,8 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
 
+const SITE = 'https://crag-1lm.pages.dev'
+
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
 function replaceOnce(html, pattern, value) {
@@ -24,6 +26,15 @@ try {
       /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,
       `<meta name="description" content="${escape(description)}" />`,
     )
+    // 공유했을 때 나오는 제목, 설명, 주소
+    const og = { title, description, url: SITE + path }
+    for (const [name, value] of Object.entries(og)) {
+      html = replaceOnce(
+        html,
+        new RegExp(`<meta property="og:${name}" content="[^"]*"\\s*/?>`),
+        `<meta property="og:${name}" content="${escape(value)}" />`,
+      )
+    }
     html = replaceOnce(html, /<div id="root"><\/div>/, `<div id="root">${renderToStaticMarkup(createElement(StaticPage, { path }))}</div>`)
     await writeFile(`dist/${path === '/' ? 'index' : path.slice(1)}.html`, html)
   }
